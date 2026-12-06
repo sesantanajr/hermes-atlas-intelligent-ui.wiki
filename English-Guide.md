@@ -6,6 +6,8 @@
 
 ![Microsoft 365 migration dashboard inside a Hermes Desktop reply](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/desktop-conversation-en.png)
 
+![The Atlas tab in the Hermes web dashboard, in the light theme](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/dashboard-en.png)
+
 ---
 
 ## 1. Overview & What's New in `1.2.1`

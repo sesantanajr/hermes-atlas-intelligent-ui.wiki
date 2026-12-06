@@ -46,9 +46,15 @@ Todos os **21 tipos de bloco interativos** contam com serialização validada em
 
 > Além disso, blocos visuais como **`series`** trazem **mira vertical interativa** e barra `.series-readout` ao passar o mouse ou focar pontos, **`calendar`** navega entre meses e abre eventos (virando agenda em telas estreitas), **`tree`** recolhe/expande ramos e **`places`/`glossary`** oferecem busca instantânea sem acentos.
 
+![Gráfico de séries com mira vertical interativa e barra de leitura ao vivo](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-series.png)
+
+![Busca rápida ao vivo filtrando os blocos do canvas e tabela editada](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-filter.png)
+
 ![Tabela editável com nova linha e menu do bloco](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-table.png)
 
 ![Matriz de prioridades com cartões arrastáveis](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-matrix.png)
+
+![Calendário mensal com evento selecionado](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-calendar.png)
 
 ---
 
