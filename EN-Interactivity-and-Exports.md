@@ -1,0 +1,63 @@
+> 🇺🇸 **English** · 🇧🇷 **[Ler esta página em Português](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/wiki/PT-Interatividade-e-Exportacao)**
+
+# Interactivity, Round-Trip & Exports
+
+An **Atlas Intelligent UI** canvas acts as a shared workbench between you and the agent. Every visual adjustment is typed, validated, and preserved.
+
+---
+
+## 1. Universal Block Controls (`BlockChrome`)
+
+- **Drag or keyboard reorder**: move any block with its drag handle or the arrow keys.
+- **Half or full width (`state.width`)**: place KPIs, charts, or checklists side by side (`half`) or across the full row (`full`).
+- **Personal notes (`state.note`)**: pin decisions, approvals, or constraints to any card (`Ctrl+Enter` saves).
+- **Fold / Unfold & Accent-insensitive filter**: on canvases with 4+ blocks, search across titles, notes, and cells in real time.
+- **Undo / Redo**: `Ctrl/Cmd+Z` and `Ctrl/Cmd+Y` inside the workspace pane.
+
+| Live crosshair & readout bar on `series` | Task progress (`85%`) & pinned note on `gantt` |
+| --- | --- |
+| ![Series chart with vertical hover crosshair and readout bar](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-series.png) | ![Gantt chart with progress slider and personal note](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-gantt-note.png) |
+| **Accent-insensitive quick search + added table row** | **Opaque elevated block menu & smart column totals** |
+| ![Live block filter isolating the edited table](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-filter.png) | ![Editable table with open block menu and column sums](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-table.png) |
+| **FinOps mini-apps (`budget_planner` + `waterfall` + `kanban`)** | **Draggable 2×2 Priority Matrix (`matrix`)** |
+| ![Budget planner, waterfall chart, and Kanban board](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-finops-apps.png) | ![Risk matrix with draggable cards](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-matrix.png) |
+
+![Monthly operational calendar with event detail card open](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-calendar.png)
+
+---
+
+## 2. All 21 Bidirectional Block Types
+
+Every one of the **21 interactive block types** stores validated `Interaction` state read by `atlas_get` and summarised in plain language by `describeChanges`:
+
+| Category | Block types (`type`) | State returned to the agent |
+| --- | --- | --- |
+| **Layout** | `table`, `steps_list` | Edited cells (`cells`), appended rows (`added_rows`), and completed steps (`checked`). |
+| **Forms** | `form`, `short_answer`, `long_answer`, `number_input`, `date_picker`, `date_range`, `single_choice`, `multi_choice` | Text answers, numbers, dates/ranges, and selected options (`fields`, `value`, `number`, `selected`). |
+| **Controls** | `checklist`, `checklist_group`, `flashcards`, `toggle`, `slider`, `rating`, `segmented`, `poll`, `quiz` | Ticked items, mastered cards, switches, sliders, star ratings, votes, and graded quiz answers. |
+| **Connected info** | `product`, `collection` | Selected product variant and items chosen for side-by-side comparison. |
+| **Apps** | `document`, `calculator`, `kanban`, `decision_tree`, `budget_planner` | Edited document body, calculator inputs, task columns, decision path, and item quantities. |
+| **Planning** | `gantt`, `matrix` | Per-task completion percentage (`progress`) and quadrant placement (`quadrants`). |
+
+---
+
+## 3. Sending Changes Back to the Agent
+
+Across all four interactive surfaces (`InlineCanvas`, `CanvasPane`, Atlas Web Portal, and Atlas Desktop), clicking **Send changes to the chat / Atlas** writes a structured summary into your composer for review before sending:
+
+![Structured summary of user edits placed in the chat message box](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/chat-frame-changes.png)
+
+Even if you don't click the button, backend-connected surfaces (`InlineCanvas` and workspace) automatically notify the agent on your next turn through the `pre_llm_call` hook!
+
+---
+
+## 4. 6 Offline Export Formats
+
+| Format | `1.2.1` technical highlights |
+| --- | --- |
+| **Interactive HTML (`~570 KB`)** | Single self-contained `viewer.html` carrying your current edits, SHA-256 CSP, and ~20× faster template caching. |
+| **PNG** | High-DPI vector capture that expands scrollable regions and resolves every `--atlas-*` CSS token. |
+| **PDF (A4)** | Local A4 pagination scanning clean whitespace bands so text lines and cards aren't sliced mid-row. |
+| **CSV (Excel)** | UTF-8 BOM for clean accents in Excel, includes `added_rows`, and neutralises `=`, `+`, `-`, `@` formula prefixes. |
+| **Markdown** | Converts all 77 block types (GFM tables, block notes, quiz answers, poll votes, dynamic code fences). |
+| **JSON** | Full validated declarative `Canvas` payload (`schema_version: "1.0"`). |
