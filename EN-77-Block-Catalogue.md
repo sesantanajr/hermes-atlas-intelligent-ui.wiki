@@ -1,10 +1,10 @@
 > 🇺🇸 **English** · 🇧🇷 **[Ler esta página em Português](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/wiki/PT-Catalogo-dos-77-Blocos)**
 
-# Complete 77-Block Catalogue
+# Complete 77-Block Catalogue (`v1.4.0`)
 
-**Atlas Intelligent UI** ships with **77 block types** grouped into **9 categories**. Every block requires `type`, `id`, and `title`, and validates against strict Pydantic v2 models (`hermes_atlas/schema/`) before storage.
+**Atlas Intelligent UI `1.4.0`** ships with **77 block types** grouped into **9 categories** (see also [`skills/canvas/references/shapes.md`](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/blob/main/skills/canvas/references/shapes.md)). Every block requires `type`, `id`, and `title`, and validates against strict Pydantic v2 models (`hermes_atlas/schema/`) before storage.
 
-![Interactive 77-block catalogue open in the workspace](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-catalog.png)
+![Interactive 77-block catalogue open in the workspace on v1.4.0](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-catalog.png)
 
 ---
 
@@ -13,14 +13,14 @@
 | `type` | Label | Key fields | When to use |
 | --- | --- | --- | --- |
 | `text` | Text | `text` | Plain context paragraph between visual blocks. |
-| `heading` | Section heading | `level` (`1`–`3`), `subtitle` | Divide a long canvas into clear sections. |
+| `heading` | Section heading | `level` (`2`–`5`), `subtitle` | Divide a long canvas into clear sections. |
 | `callout` | Callout | `tone` (`info`, `success`, `warning`, `neutral`), `body` | Executive takeaways, warnings, or prerequisites. |
 | `quote` | Quote | `quote`, `attribution`, `url` | Attributed quotation with optional source link. |
 | `markdown` | Markdown text | `body` | Safe GFM rich text (lists, links, inline code — raw HTML stripped). |
 | `equation` | Equation | `expression`, `description` | Structured mathematical formula with spoken screen-reader description. |
 | `badges` | Badges | `items: [{label, tone}]` | Compact row of status chips, tags, or environments. |
 | `facts` | Fact sheet | `entries: [{label, value}]` | Key–value pairs summarising specifications. |
-| `article` | Article | `byline`, `lead`, `sections: [{heading, body}]` | Long-form report divided into titled sections. |
+| `article` | Article | `byline`, `lead`, `sections: [{id, title, body}]` | Long-form report divided into titled sections. |
 
 ---
 
@@ -28,13 +28,13 @@
 
 | `type` | Label | Interactive? | Key fields | When to use |
 | --- | --- | --- | --- | --- |
-| `table` | Searchable table | **Yes** (`cells`, `added_rows`) | `columns`, `rows` | Editable tables with live sums/averages, chronological date sorting, and accent-insensitive search. |
-| `tabs` | Tabs | View state | `items: [{id, label, body}]` | Switch between views without lengthening the canvas. |
-| `accordion` | Accordion | View state | `items: [{id, heading, body}]` | FAQs, optional technical details, or logs. |
-| `cards` | Card grid | Chat action (`prompt`) | `items: [{id, title, subtitle, body, prompt}]` | Option cards where clicking prepares a follow-up prompt in the composer. |
-| `columns` | Columns | — | `columns` (`2` or `3`) | Side-by-side text comparison. |
-| `carousel` | Carousel | View state | `slides: [{title, body, caption}]` | Step-through visual slides. |
-| `steps_list` | Step list | **Yes** (`checked`) | `steps: [{id, title, detail}]` | Ordered rollout or onboarding steps with completion checkboxes. |
+| `table` | Searchable table | **Yes** (`cells`, `added_rows`) | `columns`, `rows` | Editable tables (**up to 30 rows rendered whole without inner clipping** in `1.4.0`) with live sums/averages, chronological date sorting, and accent-insensitive search. |
+| `tabs` | Tabs | View state | `items: [{id, title, body, points?}]` | Switch between views without lengthening the canvas. |
+| `accordion` | Accordion | View state | `items: [{id, title, body}]` | FAQs, optional technical details, or logs. |
+| `cards` | Card grid | Chat action (`prompt`) | `items: [{id, title, body, prompt?}]` | Option cards where clicking prepares a follow-up prompt in the composer. |
+| `columns` | Columns | — | `columns: [{id, title, body}]` | Side-by-side text comparison. |
+| `carousel` | Carousel | View state | `slides: [{id, title, body}]` | Step-through visual slides. |
+| `steps_list` | Step list | **Yes** (`checked`) | `steps: [{id, title, body}]` | Ordered rollout or onboarding steps with completion checkboxes. |
 
 ---
 
@@ -45,13 +45,13 @@ All 8 form blocks return typed user input to the agent:
 | `type` | Label | Key fields | Saved state |
 | --- | --- | --- | --- |
 | `form` | Form | `submit_label`, `fields` | `state.fields` |
-| `short_answer` | Short answer | `placeholder`, `initial` | `state.value` |
-| `long_answer` | Long answer | `placeholder`, `initial` | `state.value` |
-| `number_input` | Number input | `min`, `max`, `step`, `unit`, `initial` | `state.number` |
-| `date_picker` | Date picker | `initial` (`YYYY-MM-DD`) | `state.value` |
-| `date_range` | Date range | `start`, `end` (`YYYY-MM-DD`) | `state.start`, `state.end` |
-| `single_choice` | Single choice | `options: [{id, label, detail}]` | `state.selected` |
-| `multi_choice` | Multiple choice | `options: [{id, label, detail}]` | `state.selected` |
+| `short_answer` | Short answer | `placeholder` | `state.value` |
+| `long_answer` | Long answer | `placeholder` | `state.value` |
+| `number_input` | Number input | `min`, `max`, `unit` | `state.number` |
+| `date_picker` | Date picker | `earliest`, `latest` (`YYYY-MM-DD`) | `state.value` |
+| `date_range` | Date range | `earliest`, `latest` (`YYYY-MM-DD`) | `state.start`, `state.end` |
+| `single_choice` | Single choice | `options: [{id, label, detail?}]` | `state.selected` |
+| `multi_choice` | Multiple choice | `options: [{id, label, detail?}]` | `state.selected` |
 
 ---
 
@@ -60,13 +60,13 @@ All 8 form blocks return typed user input to the agent:
 | `type` | Label | Interactive? | Key fields | Typical use |
 | --- | --- | --- | --- | --- |
 | `checklist` | Checklist | **Yes** (`checked`) | `items` | Quick actionable task list. |
-| `checklist_group` | Grouped checklist | **Yes** (`checked`) | `groups: [{id, title, items}]` | Checklists grouped by phase or team. |
+| `checklist_group` | Grouped checklist | **Yes** (`checked`) | `groups: [{id, label, tasks}]` | Checklists grouped by phase or team. |
 | `flashcards` | Flashcards | **Yes** (`checked`) | `items: [{id, question, answer}]` | Flip Q&A cards and mark mastered ones. |
-| `toggle` | Toggle | **Yes** (`on`) | `label`, `initial` | Binary on/off assumption switch. |
+| `toggle` | Toggle | **Yes** (`on`) | `initial` | Binary on/off assumption switch. |
 | `slider` | Slider | **Yes** (`number`) | `min`, `max`, `step`, `initial`, `unit` | Continuous parameter selection. |
-| `rating` | Star rating | **Yes** (`number`) | `stars`, `initial` | Collect quick user ratings. |
-| `segmented` | Segmented control | **Yes** (`selected`) | `options: [{id, label}]` | Compact mutually exclusive mode selector. |
-| `poll` | Poll | **Yes** (`selected`) | `options: [{id, label, votes}]` | Quick vote displaying share bars. |
+| `rating` | Star rating | **Yes** (`number`) | `stars` | Collect quick user ratings. |
+| `segmented` | Segmented control | **Yes** (`selected`) | `options: [{id, label, detail?}]` | Compact mutually exclusive mode selector. |
+| `poll` | Poll | **Yes** (`selected`) | `options: [{id, label, detail?}]` | Quick vote displaying share bars. |
 | `quiz` | Quiz | **Yes** (`selected`) | `question`, `options`, `answer_id`, `explanation` | Multiple-choice question with instant grading and explanation. |
 | `timer` | Timer | Runtime WAV chime | `seconds` | Countdown timer with an in-memory PCM WAV chime. |
 
@@ -76,7 +76,7 @@ All 8 form blocks return typed user input to the agent:
 
 | `type` | Label | Key fields | When to use |
 | --- | --- | --- | --- |
-| `metric` | Metric | `value`, `detail`, `delta`, `tone` | Headline KPI card (half-width by default). |
+| `metric` | Metric | `value`, `detail` | Headline KPI card (half-width by default). |
 | `chart` | Bar chart | `unit`, `points: [{label, value}]` | Horizontal bars (supports negative values). |
 | `series` | Series chart | `kind` (`line`, `bar`, `area`), `labels`, `datasets`, `unit`, `x_axis` | Up to 6 series with **interactive hover crosshair and readout bar**. |
 | `donut` / `pie` | Donut / Pie chart | `unit`, `items: [{label, value}]` | Parts of a whole. |
@@ -96,13 +96,13 @@ All 8 form blocks return typed user input to the agent:
 
 ## 6. Media & visual (`media`) — 5 blocks
 
-- **`image`** (`photo: {url, alt, caption}`), **`gallery`** (`photos`), **`video`** (`src`, `transcript`), **`audio`** (`src`, `transcript`), and **`diagram`** (`illustration`, `alt`, `items` with clickable hotspots).
+- **`image`** (`photo: {src, alt, caption?}`), **`gallery`** (`photos`), **`video`** (`src`, `transcript`, `captions_url?`), **`audio`** (`src`, `transcript`), and **`diagram`** (`illustration?`, `image_url?`, `alt`, `items` with clickable hotspots).
 
 ---
 
 ## 7. Connected info (`info`) — 10 blocks
 
-- **`map`** (`lat`/`lon` pins), **`places`** (accent-insensitive searchable directory), **`route`** (ordered geographic stops), **`product`**\* (selectable variants and prices), **`collection`**\* (up to 24 sortable, comparable items), **`entity`** (profile card), **`bibliography`** (credential-free HTTPS citations), **`glossary`** (searchable terms), **`timeline`** (chronological milestones), and **`comparison`** (2 to 4 options side by side).
+- **`map`** (`lat`/`lon` pins), **`places`** (accent-insensitive searchable directory), **`route`** (ordered geographic stops), **`product`**\* (selectable variants and prices), **`collection`**\* (up to 24 editorial sortable, comparable items featuring **`highlight`**, **`badge`**, `score`, `metadata`, `source`, `*italic*`/`**bold**`, rank deduplication, and **4-stage auto-resolved inline WebP/PNG `2:3` posters** in `1.4.0`), **`entity`** (profile card with auto-resolved `image_url`), **`bibliography`** (credential-free HTTPS citations), **`glossary`** (searchable terms), **`timeline`** (chronological milestones), and **`comparison`** (2 to 4 options side by side).
 
 ---
 

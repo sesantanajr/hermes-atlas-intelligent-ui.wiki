@@ -1,4 +1,4 @@
-### Atlas Intelligent UI `1.2.1`
+### Atlas Intelligent UI `1.4.0`
 🏠 **[Home (PT / EN)](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/wiki)**
 
 ---

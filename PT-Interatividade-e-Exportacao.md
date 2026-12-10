@@ -1,13 +1,14 @@
 > 🇧🇷 **Português** · 🇺🇸 **[Read this page in English](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/wiki/EN-Interactivity-and-Exports)**
 
-# Interatividade, Ida e Volta e Exportação
+# Interatividade, Ida e Volta e Exportação (`v1.4.0`)
 
-Um canvas do **Atlas Intelligent UI** funciona como uma bancada de trabalho compartilhada entre você e o agente. Cada ajuste visual é estruturado, validado e preservado.
+Um canvas do **Atlas Intelligent UI `1.4.0`** funciona como uma bancada de trabalho compartilhada e **integral (sem cortes)** entre você e o agente. Cada ajuste visual é tipado, validado e preservado.
 
 ---
 
-## 1. Controles em Todos os Blocos (`BlockChrome`)
+## 1. Controles Universais e Renderização Integral (`BlockChrome`)
 
+- **Zero cortes internos (`v1.4.0`)**: tabelas exibem até **30 linhas inteiras** sem barra de rolagem interna; coleções editoriais mostram pôsteres `2:3` embutidos, selos `badge`, faixas `highlight` e pílula compacta de fontes (`bfi.org.uk +3`).
 - **Arrastar ou mover por teclado**: reordene blocos com a alça ou com as setas direcionais.
 - **Meia largura ou largura total (`state.width`)**: coloque KPIs, gráficos ou listas lado a lado (`half`) ou em largura total (`full`).
 - **Notas pessoais (`state.note`)**: prenda observações, aprovações ou ressalvas em qualquer cartão (`Ctrl+Enter` grava).
@@ -28,7 +29,7 @@ Um canvas do **Atlas Intelligent UI** funciona como uma bancada de trabalho comp
 
 ## 2. Os 21 Blocos com Estado Bidirecional
 
-Todos os **21 tipos de bloco interativos** têm estado validado em `Interaction`, leitura via `atlas_get` e resumo legível gerado por `describeChanges`:
+Todos os **21 tipos de bloco interativos** têm estado validado em `Interaction`, leitura enxuta via `atlas_get` (`compact.py`) e resumo legível gerado por `describeChanges`:
 
 | Categoria | Tipos (`type`) | O que o agente recebe de volta |
 | --- | --- | --- |
@@ -47,17 +48,17 @@ Em todas as quatro superfícies interativas (`InlineCanvas`, `CanvasPane`, Porta
 
 ![Resumo das alterações inserido na caixa de mensagem](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/chat-frame-changes.png)
 
-Mesmo que você não clique no botão, nas superfícies ligadas ao backend (`InlineCanvas` e workspace) o gancho `pre_llm_call` avisa o agente automaticamente no próximo turno!
+Mesmo que você não clique no botão, nas superfícies ligadas ao backend (`InlineCanvas` e workspace) o gancho `pre_llm_call` avisa o agente automaticamente no próximo turno, e `atlas_update` (com `patch_block`) evolui o canvas preservando suas alterações!
 
 ---
 
 ## 4. Exportações em 6 Formatos (100% Offline)
 
-| Formato | Destaques técnicos (`1.2.1`) |
+| Formato | Destaques técnicos (`1.4.0`) |
 | --- | --- |
-| **HTML interativo (`~570 KB`)** | Arquivo único autossuficiente (`viewer.html`) com suas alterações já aplicadas, CSP SHA-256 e cache ~20× mais rápido. |
+| **HTML interativo (`~593 KB`)** | Arquivo único autossuficiente (`viewer.html`) com suas alterações e pôsteres WebP `data:image/` já embutidos, CSP SHA-256 e zero chamadas de rede. |
 | **PNG** | Captura vetorial de alta definição expandindo áreas roláveis e resolvendo todos os tokens `--atlas-*`. |
 | **PDF (A4)** | Paginação local A4 com varredura inteligente de faixas limpas para não cortar linhas ao meio. |
 | **CSV (Excel)** | BOM UTF-8 (acentos perfeitos no Excel), inclui `added_rows` e neutraliza prefixos `=`, `+`, `-`, `@`. |
-| **Markdown** | Renderiza todos os 77 blocos (tabelas GFM, notas, gabarito de quiz, votos de enquete e cercas dinâmicas de código). |
+| **Markdown** | Renderiza todos os 77 blocos (tabelas GFM, `[badge]`, `highlight`, notas, gabarito de quiz, votos de enquete e cercas dinâmicas de código). |
 | **JSON** | Payload declarativo completo validado (`schema_version: "1.0"`). |

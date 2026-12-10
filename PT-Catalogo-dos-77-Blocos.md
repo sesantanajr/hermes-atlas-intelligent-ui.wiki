@@ -1,10 +1,10 @@
 > 🇧🇷 **Português** · 🇺🇸 **[Read this page in English](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/wiki/EN-77-Block-Catalogue)**
 
-# Catálogo Completo dos 77 Blocos
+# Catálogo Completo dos 77 Blocos (`v1.4.0`)
 
-O **Atlas Intelligent UI** conta com **77 tipos de bloco** divididos em **9 categorias**. Todo bloco exige `type`, `id` e `title`, e é validado em Python (`hermes_atlas/schema/`) antes de ser gravado.
+O **Atlas Intelligent UI `1.4.0`** conta com **77 tipos de bloco** divididos em **9 categorias** (veja também [`skills/canvas/references/shapes.md`](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/blob/main/skills/canvas/references/shapes.md)). Todo bloco exige `type`, `id` e `title`, e é validado em Python (`hermes_atlas/schema/`) antes de ser gravado.
 
-![Catálogo interativo dos 77 blocos aberto no workspace](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-catalog.png)
+![Catálogo interativo dos 77 blocos aberto no workspace na v1.4.0](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-catalog.png)
 
 ---
 
@@ -13,14 +13,14 @@ O **Atlas Intelligent UI** conta com **77 tipos de bloco** divididos em **9 cate
 | `type` | Rótulo | Campos principais | Quando usar |
 | --- | --- | --- | --- |
 | `text` | Texto | `text` | Parágrafo simples de transição ou contexto. |
-| `heading` | Título de seção | `level` (`1`–`3`), `subtitle` | Organizar um painel longo em seções temáticas. |
+| `heading` | Título de seção | `level` (`2`–`5`), `subtitle` | Organizar um painel longo em seções temáticas. |
 | `callout` | Aviso em destaque | `tone` (`info`, `success`, `warning`, `neutral`), `body` | Recomendações executivas, alertas ou pré-requisitos. |
 | `quote` | Citação | `quote`, `attribution`, `url` | Trecho literal atribuído a fonte ou norma. |
 | `markdown` | Texto Markdown | `body` | Texto rico GFM (listas, links seguros, código inline — sem HTML bruto). |
 | `equation` | Fórmula matemática | `expression`, `description` | Equações estruturadas com descrição falada acessível. |
 | `badges` | Etiquetas | `items: [{label, tone}]` | Linha de selos de status, tags ou ambientes. |
 | `facts` | Ficha de informações | `entries: [{label, value}]` | Pares chave–valor resumindo especificações. |
-| `article` | Artigo | `byline`, `lead`, `sections: [{heading, body}]` | Relatório longo dividido em seções intituladas. |
+| `article` | Artigo | `byline`, `lead`, `sections: [{id, title, body}]` | Relatório longo dividido em seções intituladas. |
 
 ---
 
@@ -28,13 +28,13 @@ O **Atlas Intelligent UI** conta com **77 tipos de bloco** divididos em **9 cate
 
 | `type` | Rótulo | Interativo? | Campos principais | Quando usar |
 | --- | --- | --- | --- | --- |
-| `table` | Tabela pesquisável | **Sim** (`cells`, `added_rows`) | `columns`, `rows` | Tabelas editáveis com soma/média automática, ordenação de datas/números e busca sem acentos. |
-| `tabs` | Abas | Visualização | `items: [{id, label, body}]` | Alternar entre visões sem alongar o painel. |
-| `accordion` | Acordeão | Visualização | `items: [{id, heading, body}]` | FAQs, detalhes técnicos opcionais ou logs. |
-| `cards` | Grade de cartões | Ação no chat (`prompt`) | `items: [{id, title, subtitle, body, prompt}]` | Opções onde clicar prepara um pedido de aprofundamento no chat. |
-| `columns` | Colunas | — | `columns` (`2` ou `3`) | Comparação textual lado a lado. |
-| `carousel` | Carrossel | Visualização | `slides: [{title, body, caption}]` | Passo a passo visual em slides. |
-| `steps_list` | Passo a passo | **Sim** (`checked`) | `steps: [{id, title, detail}]` | Roteiro sequencial com marcação de conclusão. |
+| `table` | Tabela pesquisável | **Sim** (`cells`, `added_rows`) | `columns`, `rows` | Tabelas editáveis (**até 30 linhas inteiras sem corte interno** na `1.4.0`) com soma/média automática, ordenação de datas/números e busca sem acentos. |
+| `tabs` | Abas | Visualização | `items: [{id, title, body, points?}]` | Alternar entre visões sem alongar o painel. |
+| `accordion` | Acordeão | Visualização | `items: [{id, title, body}]` | FAQs, detalhes técnicos opcionais ou logs. |
+| `cards` | Grade de cartões | Ação no chat (`prompt`) | `items: [{id, title, body, prompt?}]` | Opções onde clicar prepara um pedido de aprofundamento no chat. |
+| `columns` | Colunas | — | `columns: [{id, title, body}]` | Comparação textual lado a lado. |
+| `carousel` | Carrossel | Visualização | `slides: [{id, title, body}]` | Passo a passo visual em slides. |
+| `steps_list` | Passo a passo | **Sim** (`checked`) | `steps: [{id, title, body}]` | Roteiro sequencial com marcação de conclusão. |
 
 ---
 
@@ -45,13 +45,13 @@ Todos os 8 blocos devolvem respostas estruturadas ao agente:
 | `type` | Rótulo | Campos principais | Estado salvo |
 | --- | --- | --- | --- |
 | `form` | Formulário composto | `submit_label`, `fields` | `state.fields` |
-| `short_answer` | Resposta curta | `placeholder`, `initial` | `state.value` |
-| `long_answer` | Resposta longa | `placeholder`, `initial` | `state.value` |
-| `number_input` | Campo numérico | `min`, `max`, `step`, `unit`, `initial` | `state.number` |
-| `date_picker` | Seletor de data | `initial` (`YYYY-MM-DD`) | `state.value` |
-| `date_range` | Intervalo de datas | `start`, `end` (`YYYY-MM-DD`) | `state.start`, `state.end` |
-| `single_choice` | Escolha única | `options: [{id, label, detail}]` | `state.selected` |
-| `multi_choice` | Seleção múltipla | `options: [{id, label, detail}]` | `state.selected` |
+| `short_answer` | Resposta curta | `placeholder` | `state.value` |
+| `long_answer` | Resposta longa | `placeholder` | `state.value` |
+| `number_input` | Campo numérico | `min`, `max`, `unit` | `state.number` |
+| `date_picker` | Seletor de data | `earliest`, `latest` (`YYYY-MM-DD`) | `state.value` |
+| `date_range` | Intervalo de datas | `earliest`, `latest` (`YYYY-MM-DD`) | `state.start`, `state.end` |
+| `single_choice` | Escolha única | `options: [{id, label, detail?}]` | `state.selected` |
+| `multi_choice` | Seleção múltipla | `options: [{id, label, detail?}]` | `state.selected` |
 
 ---
 
@@ -60,13 +60,13 @@ Todos os 8 blocos devolvem respostas estruturadas ao agente:
 | `type` | Rótulo | Interativo? | Campos principais | Uso principal |
 | --- | --- | --- | --- | --- |
 | `checklist` | Lista de tarefas | **Sim** (`checked`) | `items` | Tarefas rápidas para marcar na conversa. |
-| `checklist_group` | Tarefas por grupo | **Sim** (`checked`) | `groups: [{id, title, items}]` | Checklists organizados por fase ou frente. |
+| `checklist_group` | Tarefas por grupo | **Sim** (`checked`) | `groups: [{id, label, tasks}]` | Checklists organizados por fase ou frente. |
 | `flashcards` | Cartões de estudo | **Sim** (`checked`) | `items: [{id, question, answer}]` | Virar frente/verso e marcar cartões dominados. |
-| `toggle` | Interruptor | **Sim** (`on`) | `label`, `initial` | Chave ligada/desligada para premissas. |
+| `toggle` | Interruptor | **Sim** (`on`) | `initial` | Chave ligada/desligada para premissas. |
 | `slider` | Controle deslizante | **Sim** (`number`) | `min`, `max`, `step`, `initial`, `unit` | Ajuste contínuo de valor numérico. |
-| `rating` | Avaliação por estrelas | **Sim** (`number`) | `stars`, `initial` | Coletar nota ou avaliação rápida. |
-| `segmented` | Controle segmentado | **Sim** (`selected`) | `options: [{id, label}]` | Seletor compacto entre poucos modos. |
-| `poll` | Enquete | **Sim** (`selected`) | `options: [{id, label, votes}]` | Votação rápida com barras percentuais. |
+| `rating` | Avaliação por estrelas | **Sim** (`number`) | `stars` | Coletar nota ou avaliação rápida. |
+| `segmented` | Controle segmentado | **Sim** (`selected`) | `options: [{id, label, detail?}]` | Seletor compacto entre poucos modos. |
+| `poll` | Enquete | **Sim** (`selected`) | `options: [{id, label, detail?}]` | Votação rápida com barras percentuais. |
 | `quiz` | Questionário | **Sim** (`selected`) | `question`, `options`, `answer_id`, `explanation` | Questão com correção imediata e explicação. |
 | `timer` | Temporizador | Som WAV local | `seconds` | Contagem regressiva com sinal sonoro sintetizado em memória. |
 
@@ -76,7 +76,7 @@ Todos os 8 blocos devolvem respostas estruturadas ao agente:
 
 | `type` | Rótulo | Campos principais | Quando usar |
 | --- | --- | --- | --- |
-| `metric` | Indicador | `value`, `detail`, `delta`, `tone` | KPI de destaque (meia largura por padrão). |
+| `metric` | Indicador | `value`, `detail` | KPI de destaque (meia largura por padrão). |
 | `chart` | Gráfico de barras | `unit`, `points: [{label, value}]` | Barras horizontais (aceita negativos). |
 | `series` | Série temporal | `kind` (`line`, `bar`, `area`), `labels`, `datasets`, `unit`, `x_axis` | Até 6 séries com **mira vertical interativa e barra de leitura ao vivo**. |
 | `donut` / `pie` | Rosca / Pizza | `unit`, `items: [{label, value}]` | Proporções de um total. |
@@ -96,13 +96,13 @@ Todos os 8 blocos devolvem respostas estruturadas ao agente:
 
 ## 6. Mídia e visual (`media`) — 5 blocos
 
-- **`image`** (`photo: {url, alt, caption}`), **`gallery`** (`photos`), **`video`** (`src`, `transcript`), **`audio`** (`src`, `transcript`) e **`diagram`** (`illustration`, `alt`, `items` com *hotspots* clicáveis).
+- **`image`** (`photo: {src, alt, caption?}`), **`gallery`** (`photos`), **`video`** (`src`, `transcript`, `captions_url?`), **`audio`** (`src`, `transcript`) e **`diagram`** (`illustration?`, `image_url?`, `alt`, `items` com *hotspots* clicáveis).
 
 ---
 
 ## 7. Informações conectadas (`info`) — 10 blocos
 
-- **`map`** (pinos `lat`/`lon`), **`places`** (diretório pesquisável sem acentos), **`route`** (roteiro geográfico), **`product`**\* (variantes e preços selecionáveis), **`collection`**\* (até 24 itens ordenáveis e comparáveis), **`entity`** (ficha de perfil), **`bibliography`** (fontes HTTPS sem credenciais), **`glossary`** (termos pesquisáveis), **`timeline`** (marcos cronológicos) e **`comparison`** (2 a 4 opções lado a lado).
+- **`map`** (pinos `lat`/`lon`), **`places`** (diretório pesquisável sem acentos), **`route`** (roteiro geográfico), **`product`**\* (variantes e preços selecionáveis), **`collection`**\* (até 24 itens editoriais ordenáveis e comparáveis, com **`highlight`**, **`badge`**, `score`, `metadata`, `source`, `*itálico*`/`**negrito**`, remoção de numeração duplicada e **pôsteres `2:3` resolvidos automaticamente em 4 estágios e embutidos em WebP/PNG** na `1.4.0`), **`entity`** (ficha de perfil com `image_url` auto-resolvido), **`bibliography`** (fontes HTTPS sem credenciais), **`glossary`** (termos pesquisáveis), **`timeline`** (marcos cronológicos) e **`comparison`** (2 a 4 opções lado a lado).
 
 ---
 
