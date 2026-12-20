@@ -1,21 +1,23 @@
 > 🇧🇷 **Português** · 🇺🇸 **[Read this page in English](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/wiki/EN-Tools-Commands-and-Configuration)**
 
-# Ferramentas, Comandos e Configuração (`v1.4.0`)
+# Ferramentas, Comandos e Configuração (`v2.0.0`)
 
-Esta página reúne a referência operacional completa do **Atlas Intelligent UI `1.4.0`**: as 7 ferramentas do agente, comandos `/atlas` e `hermes atlas`, as **7 opções de configuração (100% ativas por padrão)**, armazenamento SQLite multi-perfil e as **14 checagens do `doctor --live`**.
+O Atlas registra sete ferramentas. Os cinco controles booleanos vêm ligados e o idioma e o estilo de resposta usam o modo automático.
 
 ---
 
+Use `atlas_components(format="plan", q="tabela dinâmica por semana")` para pedir até três formatos relevantes. Para ver somente o que mudou no rascunho, use `atlas_get(id="ID_DO_CANVAS", view="changes")`. O comando `atlas_update` exige a revisão de origem e verifica se o usuário alterou a edição em paralelo.
+
 ## 1. As 7 Ferramentas (`toolset: atlas`)
 
-As definições das 7 ferramentas somam apenas ~1.050 tokens. O normalizador tolerante corrige aliases automaticamente e qualquer erro estrutural retorna o caminho exato e a assinatura compacta `Shape` do bloco.
+O Atlas normaliza nomes de campos conhecidos. Se a validação falhar, confira o caminho indicado e consulte `atlas_components` para obter o formato aceito.
 
 | Ferramenta | Parâmetros principais | O que retorna / faz |
 | --- | --- | --- |
-| `atlas_components` | `type`, `types` (até 6), `format`, `q`, `category` | Lista os 77 blocos, busca em PT/EN com sinônimos ou devolve assinatura compacta `shape` (~93% menor que JSON Schema bruto) + exemplo válido. |
+| `atlas_components` | `type`, `types` (até 6), `format`, `q`, `category` | Lista os 80 blocos, busca em PT/EN com sinônimos ou devolve assinatura compacta `shape` (~93% menor que JSON Schema bruto) + exemplo válido. |
 | `atlas_render` | `canvas: {title, description?, blocks, sources?}` | Resolve/cura automaticamente pôsteres `2:3` em `collection` e `entity` (4 estágios WebP/PNG inline), valida, grava a revisão `1` (`256 KB` texto / até `768 KB` com pôsteres inline), vincula `session_id` + `session_key` e orienta a entrega (`file`, `directive` ou `text`). |
 | `atlas_update` | `id`, `expected_revision`, `operations` (até 40) | Atualiza incrementalmente preservando rascunhos ao vivo (`live_state`). Operações: **`patch_block`** (mescla campos / anexa linhas sem reenviar o bloco), `add_block`, `replace_block`, `remove_block`, `move_block`, `set`, `set_sources`, `set_state`. |
-| `atlas_get` | `id`, `revision?`, `view` (`full`\|`outline`\|`text`), `blocks?` | Lê o canvas fundido ao estado atual do usuário (`cells`, `added_rows`, `note`, `progress`, `checked`, `fields`, `quadrants` e layout), trocando pôsteres base64 por `[inline-poster]` (`0` tokens desperdiçados). |
+| `atlas_get` | `id`, `revision?`, `view` (`full`\|`outline`\|`text`\|`changes`), `blocks?` | Lê o canvas fundido ao estado atual do usuário (`cells`, `added_rows`, `note`, `progress`, `checked`, `fields`, `quadrants` e layout), trocando pôsteres base64 por `[inline-poster]` (`0` tokens desperdiçados). |
 | `atlas_list` | `q?`, `limit?`, `offset?` | Busca por título na biblioteca do perfil ativo sem diferenciar maiúsculas ou acentos (`atlas_casefold`). |
 | `atlas_export` | `id`, `revision?`, `format` (`html`\|`markdown`\|`json`) | Gera o arquivo em `exports/` (incluindo rascunhos ao vivo e pôsteres inline) e devolve `MEDIA:<caminho>`. |
 | `atlas_resources` | *(nenhum)* | Lê disco da raiz, RAM livre, swap, CPUs e `loadavg` (1/5/15 min) em modo somente-leitura. |
@@ -45,11 +47,11 @@ hermes atlas serve [--port 7331]          # inicia o app web independente em 127
 
 ---
 
-## 3. Configuração (`hermes plugins config atlas-intelligent-ui` — 100% Ativa por Padrão)
+## 3. Configuração (`hermes plugins config atlas-intelligent-ui`)
 
 | Opção | Padrão | Valores | Efeito |
 | --- | :---: | --- | --- |
-| `proactive_visual_routing` | `true` | `true`, `false` | Roteador proativo (`< 0,15 ms`) de intenção visual e busca ao vivo em `pre_llm_call` nas superfícies com canvas. |
+| `proactive_visual_routing` | `true` | `true`, `false` | Roteador proativo de intenção visual e busca ao vivo em `pre_llm_call` nas superfícies com canvas. |
 | `auto_thumbnails` | `true` | `true`, `false` | Busca automática em 4 estágios (Wikimedia, Apple iTunes, OpenLibrary, SearXNG) e cura de URLs quebradas em `collection` e `entity`. |
 | `inline_thumbnails` | `true` | `true`, `false` | Converte miniaturas resolvidas em WebP/PNG `data:image/` (`<= 96 KB`) imunes à CSP `sandbox` e exportações offline. |
 | `context_hints` | `true` | `true`, `false` | Injeta aviso único no gancho `pre_llm_call` quando o usuário altera um canvas da sessão. |
@@ -61,12 +63,12 @@ hermes atlas serve [--port 7331]          # inicia o app web independente em 127
 
 ## 4. As 14 Verificações do `hermes atlas doctor --live`
 
-1. **`versions`** — igualdade de versão (`1.4.0`) em `hermes_atlas`, `plugin.yaml`, `dashboard/manifest.json` e `package.json`.
+1. **`versions`** — igualdade de versão (`2.0.0`) em `hermes_atlas`, `plugin.yaml`, `dashboard/manifest.json` e `package.json`.
 2. **`plugin files`** — presença dos 6 arquivos de entrada obrigatórios.
 3. **`built assets`** — presença do app independente e do template `viewer.html`.
 4. **`declared tools`** — igualdade entre `provides_tools` e as ferramentas registradas.
 5. **`python libraries`** — disponibilidade de `pydantic >= 2`, `fastapi`, `httpx` e `uvicorn`.
-6. **`block catalogue`** — validação real dos 77 exemplos contra os schemas Pydantic.
+6. **`block catalogue`** — validação real dos 80 exemplos contra os schemas Pydantic.
 7. **`library`** — integridade SQLite (`PRAGMA quick_check`) em modo somente-leitura (`?mode=ro`).
 8. **`earlier install`** — ausência de resíduos conflitantes do antigo `hermes-atlas`.
 9. **`install record`** — alinhamento entre `.git/HEAD` e `plugins/.install-metadata.json` e ausência de symlink bloqueando `hermes plugins update`.

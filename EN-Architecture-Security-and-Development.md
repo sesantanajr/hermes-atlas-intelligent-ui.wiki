@@ -1,10 +1,10 @@
 > 🇺🇸 **English** · 🇧🇷 **[Ler esta página em Português](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/wiki/PT-Arquitetura-Seguranca-e-Desenvolvimento)**
 
-# Architecture, Security, Migration & Development (`v1.4.0`)
+# Architecture, Security, Migration & Development (`v2.0.0`)
 
 ---
 
-## 1. Unified Package Architecture (`v1.4.0`)
+## 1. Unified Package Architecture (`v2.0.0`)
 
 One Git repository ships the Python agent half (`hermes_atlas/`), the skill (`skills/canvas/SKILL.md` + `references/shapes.md`), and four UI bundles compiled from a single TypeScript/React codebase (`src/`):
 
@@ -19,10 +19,10 @@ flowchart LR
   end
 
   subgraph Hosts["4 React Targets"]
-    D["Hermes Desktop / Webapp<br/>desktop/plugin.js (494 KB)"]
-    B["Web Dashboard Tab<br/>dashboard/dist/index.js (379 KB)"]
+    D["Hermes Desktop / Webapp<br/>desktop/plugin.js (478 KiB)"]
+    B["Web Dashboard Tab<br/>dashboard/dist/index.js (403 KiB)"]
     A["Standalone Loopback App<br/>hermes atlas serve (127.0.0.1:7331)"]
-    V["Framed / Exported Page<br/>viewer.html (593 KB)"]
+    V["Framed / Exported Page<br/>viewer.html (605 KiB)"]
   end
 
   R["FastAPI Router<br/>/api/plugins/atlas-intelligent-ui"] --> S
@@ -33,7 +33,7 @@ flowchart LR
 ```
 
 - **~19 ms startup import**: `register(ctx)` loads standard-library modules only; Pydantic, FastAPI, and httpx are imported lazily on first tool or route invocation.
-- **Proactive Visual & Freshness Router (`agent/intent.py`, `< 0.15 ms`)**: pure stdlib; classifies curation, comparison, planning, dashboard, calculator, and current-year (`2025`–`2029`) queries inside `pre_llm_call`, even before `atlas.db` exists.
+- **Proactive Visual & Freshness Router (`agent/intent.py`)**: pure stdlib; classifies curation, comparison, planning, dashboard, calculator, and current-year (`2025`–`2029`) queries inside `pre_llm_call`, even before `atlas.db` exists.
 - **4-Stage Universal Poster Engine (`agent/thumbnails.py`)**: Wikimedia PT/EN (`pilicense=any`) → Apple iTunes Search (BR/US) → OpenLibrary Covers → local SearXNG bridge, healing dead links and converting verified bytes to compact WebP/PNG `data:image/` (`<= 96 KB` per item, dedicated `768 KB` storage budget in `Store`, and `0` base64 tokens sent to the LLM via `compact.py`).
 - **Persistent RPC bridge (`agent/rpc.py`)**: runs a daemon event-loop thread over a cached `ASGITransport`, allowing Hermes Desktop/Webapp to reach any profile's library.
 
@@ -56,7 +56,7 @@ Chat hosts (Atlas Web Portal `16.2.0`, Atlas Desktop, or custom web apps) frame 
 
 ## 3. Security & Privacy
 
-- **Zero model code**: 77 closed schemas (`extra="forbid"`), enumerated math operations in `calculator` (zero `eval`), and rejection of embedded credentials in URLs.
+- **Zero model code**: 80 closed schemas (`extra="forbid"`), enumerated math operations in `calculator` (zero `eval`), and rejection of embedded credentials in URLs.
 - **Binary poster verification**: `thumbnails.py` validates true JPEG/PNG/WebP magic bytes, rejects SVG/HTML payloads, and re-encodes bounded `data:image/` thumbnails locally — eliminating CSP blocks and third-party image tracking.
 - **`SafeMarkdown`**: custom GFM parser stripping raw HTML and preserving generic type syntax inside inline code spans (`` `Array<string>` ``).
 - **SHA-256 CSP & per-start loopback token**: `viewer.html` pins its inline script by SHA-256 hash under `default-src 'none'`; `hermes atlas serve` rotates a fresh 256-bit random access token on every launch.
@@ -87,9 +87,11 @@ Requirements for editing `src/` or `hermes_atlas/`: **Python 3.11–3.14** and *
 
 ```sh
 npm ci
-python -m pip install pydantic fastapi httpx uvicorn Pillow pytest
+python -m pip install pydantic fastapi httpx uvicorn Pillow pytest PyYAML
 
-npm run build             # tsc + catalogue + Vite + esbuild + check-bundles (494 KB < 512 KiB desktop/plugin.js)
-npm test -- --run         # 295 Vitest tests (components, highlight/badge, i18n, frame protocol, Desktop SDK)
-python -m pytest -q       # 499+ Pytest tests (Hermes host contract, 77 schemas, intent, 4-stage thumbnails, SQLite, doctor)
+npm run build             # tsc + catalogue + Vite + esbuild + check-bundles (478 KiB < 512 KiB desktop/plugin.js)
+npm test         # 306 Vitest tests (components, highlight/badge, i18n, frame protocol, Desktop SDK)
+python -m pytest -q       # 576 Pytest tests (Hermes host contract, 80 schemas, intent, 4-stage thumbnails, SQLite, doctor)
 ```
+
+Run `npm run gallery` to build `work/atlas-gallery.html`. See the [Hermes matrix](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/blob/main/docs/COMPATIBILITY.md) and [testing guide](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/blob/main/docs/DEVELOPMENT.md).

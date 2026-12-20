@@ -1,8 +1,8 @@
 > 🇺🇸 **English** · 🇧🇷 **[Ler esta página em Português](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/wiki/PT-Instalacao-e-Inicio-Rapido)**
 
-# Installation, Updating & Quick Start (`v1.4.0`)
+# Installation, Updating & Quick Start (`v2.0.0`)
 
-**Atlas Intelligent UI `1.4.0`** installs in seconds through the Hermes Agent plugin manager — no `npm` or extra Python dependencies are required on the target machine, and **100% of features ship enabled out of the box**.
+The Hermes plugin manager installs Atlas 2.0.0 with prebuilt interfaces. The first installation may take a few minutes while Hermes prepares the environment. Use the same profile when installing, enabling and opening the plugin.
 
 ---
 
@@ -10,7 +10,7 @@
 
 | Component | Version | Notes |
 | --- | --- | --- |
-| **Hermes Agent** | `>= 0.21.0` | Fully validated on **Hermes Agent `v1.0.0`** (*The Olympus Release*) and `v0.23.6+` (multi-profile Desktop/Webapp RPC and immediate `/atlas` dispatch via `busy_policy="dispatch"`). |
+| **Hermes Agent** | `>= 0.21.0` | [Integration tests from 1.0.0 through 1.0.8](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/blob/main/docs/COMPATIBILITY.md) |
 | **Python (Hermes's)** | `3.11` – `3.14` | Uses standard-library `sqlite3` plus `pydantic`, `fastapi`, `httpx`, and `uvicorn` bundled with Hermes (plus optional `Pillow` for smaller inline WebP thumbnails). |
 | **Node.js** | Not required | Needed only for local development builds of `src/` (`Node 22+`). |
 
@@ -26,14 +26,14 @@ hermes plugins install sesantanajr/hermes-atlas-intelligent-ui --enable
 hermes -p atlas-ai plugins install sesantanajr/hermes-atlas-intelligent-ui --enable
 hermes -p atlas-code plugins install sesantanajr/hermes-atlas-intelligent-ui --enable
 
-# Update existing installations to v1.4.0
+# Update existing installations to v2.0.0
 hermes plugins update atlas-intelligent-ui
 hermes -p atlas-ai plugins update atlas-intelligent-ui
 ```
 
-> **Important — Why you must never symlink `plugins/` across profiles:**  
-> Hermes's official updater (`hermes plugins update`) **refuses to update any symlinked plugin folder**, failing with:  
-> `Error: Plugin 'atlas-intelligent-ui' is a link to ..., outside the plugins directory, and Hermes does not change files there.`  
+> **Important — Why you must never symlink `plugins/` across profiles:**
+> Hermes's official updater (`hermes plugins update`) **refuses to update any symlinked plugin folder**, failing with:
+> `Error: Plugin 'atlas-intelligent-ui' is a link to ..., outside the plugins directory, and Hermes does not change files there.`
 > If an older profile used a symlink, simply remove the symlink (`rm ~/.hermes/profiles/<profile>/plugins/atlas-intelligent-ui` — your `plugin-data/` library stays untouched!) and run `hermes -p <profile> plugins install sesantanajr/hermes-atlas-intelligent-ui --enable`.
 
 ---
@@ -64,34 +64,14 @@ hermes tools enable atlas --platform cli
 
 ---
 
-## 4. Verify Health (`doctor --live` — 14 Checks)
+## 4. Check the installation
 
 ```sh
-hermes plugins doctor atlas-intelligent-ui
-hermes atlas doctor --live
+hermes plugins doctor atlas-intelligent-ui --ci
+hermes atlas doctor
 ```
 
-All **14 checks** should report `[ok]`:
-
-```text
-Atlas Intelligent UI 1.4.0 diagnostics
-  [ok] versions: 1.4.0 in hermes_atlas, plugin.yaml, dashboard/manifest.json, package.json
-  [ok] plugin files: 6 entry files present
-  [ok] built assets: standalone app and HTML export available
-  [ok] declared tools: 7 tools declared and registered
-  [ok] python libraries: pydantic, fastapi, httpx and uvicorn importable
-  [ok] block catalogue: 77 block types, every example validates
-  [ok] library: 12 canvases in .../plugin-data/atlas-intelligent-ui/atlas.db
-  [ok] earlier install: nothing left from hermes-atlas
-  [ok] install record: HEAD matches .install-metadata.json
-  [ok] desktop extension: reconciled in .../desktop-plugins/atlas-intelligent-ui
-  [ok] profile fleet: 11 profiles aligned on 1.4.0
-  [ok] hermes reach: plugin RPC and turn client available: every profile, every chat app
-  [ok] toolset: atlas is offered on every platform with an explicit list
-  [ok] hermes gateway: connected, model Atlas
-```
-
----
+Look for version 2.0.0, seven tools, one hook and 80 valid examples. These checks read the active profile. If you have configured a gateway, `hermes atlas doctor --live` also checks its connection. Open **Atlas → Discover → Open template** and save a revision to check the library.
 
 ## 5. First Prompts to Try
 

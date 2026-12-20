@@ -1,14 +1,14 @@
 > 🇺🇸 **English** · 🇧🇷 **[Ler esta página em Português](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/wiki/PT-Interatividade-e-Exportacao)**
 
-# Interactivity, Round-Trip & Exports (`v1.4.0`)
+# Interactivity, Round-Trip & Exports (`v2.0.0`)
 
-An **Atlas Intelligent UI `1.4.0`** canvas acts as a shared, **unclipped** workbench between you and the agent. Every visual adjustment is typed, validated, and preserved.
+An **Atlas Intelligent UI `2.0.0`** canvas acts as a shared, **unclipped** workbench between you and the agent. Every visual adjustment is typed, validated, and preserved.
 
 ---
 
 ## 1. Universal Block Controls & Unclipped Layout (`BlockChrome`)
 
-- **Zero premature inner clipping (`v1.4.0`)**: tables display up to **30 rows completely whole** without inner scrollbars; editorial collections showcase auto-resolved `2:3` inline posters, `badge` pills, `highlight` callout strips, and compact header citation pills (`bfi.org.uk +3`).
+- **Zero premature inner clipping (`v2.0.0`)**: tables display up to **30 rows completely whole** without inner scrollbars; editorial collections showcase auto-resolved `2:3` inline posters, `badge` pills, `highlight` callout strips, and compact header citation pills (`bfi.org.uk +3`).
 - **Drag or keyboard reorder**: move any block with its drag handle or the arrow keys.
 - **Half or full width (`state.width`)**: place KPIs, charts, or checklists side by side (`half`) or across the full row (`full`).
 - **Personal notes (`state.note`)**: pin decisions, approvals, or constraints to any card (`Ctrl+Enter` saves).
@@ -27,13 +27,14 @@ An **Atlas Intelligent UI `1.4.0`** canvas acts as a shared, **unclipped** workb
 
 ---
 
-## 2. All 21 Bidirectional Block Types
+## 2. Block interaction state
 
-Every one of the **21 interactive block types** stores validated `Interaction` state read compactly by `atlas_get` (`compact.py`) and summarised in plain language by `describeChanges`:
+Use `atlas_get` with `view="changes"` to read edits to the current draft without sending the whole document.
 
 | Category | Block types (`type`) | State returned to the agent |
 | --- | --- | --- |
 | **Layout** | `table`, `steps_list` | Edited cells (`cells`), appended rows (`added_rows`), and completed steps (`checked`). |
+| **Analytics** | `pivot`, `dumbbell`, `scorecard`, `dashboard` | Axes and aggregation, signed change order, weights and period. |
 | **Forms** | `form`, `short_answer`, `long_answer`, `number_input`, `date_picker`, `date_range`, `single_choice`, `multi_choice` | Text answers, numbers, dates/ranges, and selected options (`fields`, `value`, `number`, `selected`). |
 | **Controls** | `checklist`, `checklist_group`, `flashcards`, `toggle`, `slider`, `rating`, `segmented`, `poll`, `quiz` | Ticked items, mastered cards, switches, sliders, star ratings, votes, and graded quiz answers. |
 | **Connected info** | `product`, `collection` | Selected product variant and items chosen for side-by-side comparison. |
@@ -54,11 +55,11 @@ Even if you don't click the button, backend-connected surfaces (`InlineCanvas` a
 
 ## 4. 6 Offline Export Formats
 
-| Format | `1.4.0` technical highlights |
+| Format | `2.0.0` technical highlights |
 | --- | --- |
-| **Interactive HTML (`~593 KB`)** | Single self-contained `viewer.html` carrying your current edits and inline WebP `data:image/` posters, SHA-256 CSP, and zero network calls. |
+| **Interactive HTML (`~605 KiB`)** | Single self-contained `viewer.html` carrying your current edits and inline WebP `data:image/` posters, SHA-256 CSP, and zero network calls. |
 | **PNG** | High-DPI vector capture that expands scrollable regions and resolves every `--atlas-*` CSS token. |
 | **PDF (A4)** | Local A4 pagination scanning clean whitespace bands so text lines and cards aren't sliced mid-row. |
 | **CSV (Excel)** | UTF-8 BOM for clean accents in Excel, includes `added_rows`, and neutralises `=`, `+`, `-`, `@` formula prefixes. |
-| **Markdown** | Converts all 77 block types (GFM tables, `[badge]`, `highlight`, block notes, quiz answers, poll votes, dynamic code fences). |
+| **Markdown** | Converts all 80 block types (GFM tables, `[badge]`, `highlight`, block notes, quiz answers, poll votes, dynamic code fences). |
 | **JSON** | Full validated declarative `Canvas` payload (`schema_version: "1.0"`). |

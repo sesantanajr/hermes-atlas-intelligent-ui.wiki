@@ -1,14 +1,14 @@
 > 🇧🇷 **Português** · 🇺🇸 **[Read this page in English](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/wiki/EN-Interactivity-and-Exports)**
 
-# Interatividade, Ida e Volta e Exportação (`v1.4.0`)
+# Interatividade, Ida e Volta e Exportação (`v2.0.0`)
 
-Um canvas do **Atlas Intelligent UI `1.4.0`** funciona como uma bancada de trabalho compartilhada e **integral (sem cortes)** entre você e o agente. Cada ajuste visual é tipado, validado e preservado.
+Um canvas do **Atlas Intelligent UI `2.0.0`** funciona como uma bancada de trabalho compartilhada e **integral (sem cortes)** entre você e o agente. Cada ajuste visual é tipado, validado e preservado.
 
 ---
 
 ## 1. Controles Universais e Renderização Integral (`BlockChrome`)
 
-- **Zero cortes internos (`v1.4.0`)**: tabelas exibem até **30 linhas inteiras** sem barra de rolagem interna; coleções editoriais mostram pôsteres `2:3` embutidos, selos `badge`, faixas `highlight` e pílula compacta de fontes (`bfi.org.uk +3`).
+- **Zero cortes internos (`v2.0.0`)**: tabelas exibem até **30 linhas inteiras** sem barra de rolagem interna; coleções editoriais mostram pôsteres `2:3` embutidos, selos `badge`, faixas `highlight` e pílula compacta de fontes (`bfi.org.uk +3`).
 - **Arrastar ou mover por teclado**: reordene blocos com a alça ou com as setas direcionais.
 - **Meia largura ou largura total (`state.width`)**: coloque KPIs, gráficos ou listas lado a lado (`half`) ou em largura total (`full`).
 - **Notas pessoais (`state.note`)**: prenda observações, aprovações ou ressalvas em qualquer cartão (`Ctrl+Enter` grava).
@@ -27,13 +27,14 @@ Um canvas do **Atlas Intelligent UI `1.4.0`** funciona como uma bancada de traba
 
 ---
 
-## 2. Os 21 Blocos com Estado Bidirecional
+## 2. Estado dos blocos
 
-Todos os **21 tipos de bloco interativos** têm estado validado em `Interaction`, leitura enxuta via `atlas_get` (`compact.py`) e resumo legível gerado por `describeChanges`:
+Use `atlas_get` com `view="changes"` para ler as mudanças do rascunho atual sem reenviar o documento completo.
 
 | Categoria | Tipos (`type`) | O que o agente recebe de volta |
 | --- | --- | --- |
 | **Layout** | `table`, `steps_list` | Células editadas (`cells`), linhas adicionadas (`added_rows`) e etapas concluídas (`checked`). |
+| **Análise** | `pivot`, `dumbbell`, `scorecard`, `dashboard` | Eixos e cálculo, ordenação da diferença, pesos e período. |
 | **Formulários** | `form`, `short_answer`, `long_answer`, `number_input`, `date_picker`, `date_range`, `single_choice`, `multi_choice` | Valores digitados, números, datas/períodos e opções escolhidas (`fields`, `value`, `number`, `selected`). |
 | **Controles** | `checklist`, `checklist_group`, `flashcards`, `toggle`, `slider`, `rating`, `segmented`, `poll`, `quiz` | Itens marcados, cartões memorizados, interruptores, sliders, estrelas, votos e respostas corrigidas. |
 | **Informações** | `product`, `collection` | Variante selecionada e itens marcados para comparação lado a lado. |
@@ -54,11 +55,11 @@ Mesmo que você não clique no botão, nas superfícies ligadas ao backend (`Inl
 
 ## 4. Exportações em 6 Formatos (100% Offline)
 
-| Formato | Destaques técnicos (`1.4.0`) |
+| Formato | Destaques técnicos (`2.0.0`) |
 | --- | --- |
-| **HTML interativo (`~593 KB`)** | Arquivo único autossuficiente (`viewer.html`) com suas alterações e pôsteres WebP `data:image/` já embutidos, CSP SHA-256 e zero chamadas de rede. |
+| **HTML interativo (`~605 KiB`)** | Arquivo único autossuficiente (`viewer.html`) com suas alterações e pôsteres WebP `data:image/` já embutidos, CSP SHA-256 e zero chamadas de rede. |
 | **PNG** | Captura vetorial de alta definição expandindo áreas roláveis e resolvendo todos os tokens `--atlas-*`. |
 | **PDF (A4)** | Paginação local A4 com varredura inteligente de faixas limpas para não cortar linhas ao meio. |
 | **CSV (Excel)** | BOM UTF-8 (acentos perfeitos no Excel), inclui `added_rows` e neutraliza prefixos `=`, `+`, `-`, `@`. |
-| **Markdown** | Renderiza todos os 77 blocos (tabelas GFM, `[badge]`, `highlight`, notas, gabarito de quiz, votos de enquete e cercas dinâmicas de código). |
+| **Markdown** | Renderiza todos os 80 blocos (tabelas GFM, `[badge]`, `highlight`, notas, gabarito de quiz, votos de enquete e cercas dinâmicas de código). |
 | **JSON** | Payload declarativo completo validado (`schema_version: "1.0"`). |

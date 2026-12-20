@@ -1,12 +1,24 @@
 > 🇧🇷 **Português** · 🇺🇸 **[Read this page in English](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/wiki/EN-Overview-and-How-It-Works)**
 
-# Visão Geral e Como Funciona (`v1.4.0`)
+# Visão Geral e Como Funciona (`v2.0.0`)
 
-O **Atlas Intelligent UI** (`v1.4.0`) é a camada de interface generativa proativa, declarativa e bidirecional para o **[Hermes Agent](https://github.com/NousResearch/hermes-agent)** (`v0.21+` até **`v1.0.0`**), **Atlas Desktop** e **Portal Atlas Web**. Em vez de limitar o agente a texto corrido, links de imagem quebrados ou tabelas cortadas, ele compõe **canvases interativos integrais** a partir de **77 tipos de bloco** validados — com **100% dos recursos ativados por padrão** — e recebe de volta todas as modificações feitas pelo usuário.
+O **Atlas Intelligent UI 2.0.0** permite criar e editar canvases com 80 tipos de bloco no Hermes Agent e nas interfaces Atlas. O agente pode consultar o estado do canvas e as alterações do usuário. [Consulte os testes de integração com o Hermes 1.0.0 a 1.0.8](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/blob/main/docs/COMPATIBILITY.md).
 
 ---
 
-## Vitrine `v1.4.0`: Curadorias Editoriais Nível ChatGPT & Busca ao Vivo
+## Como usar o estúdio
+
+Abra **Atlas → Descobrir → Abrir modelo** e compare oito semanas de entregas com a meta. Em **Combinar blocos**, a seleção mantém a ordem mesmo quando você troca a busca. Cada canvas admite até 32 blocos.
+
+- Use o menu de um bloco para editar dados, duplicar ou excluir. A aba JSON confere a estrutura antes de aplicar as mudanças.
+- Em **Apresentar**, use as setas para navegar entre blocos. Os controles do gráfico continuam disponíveis.
+- Se outra janela tiver alterado o rascunho, o Atlas avisa antes de sobrescrever a edição. Exporte a sua cópia em JSON antes de reabrir a versão mais recente.
+
+[Baixe a galeria dos 80 blocos](https://github.com/sesantanajr/hermes-atlas-intelligent-ui/releases/download/v2.0.0/Atlas-2.0.0-Galeria.html) e abra o HTML no navegador. O modelo e as nove categorias exportam JSON importável pela biblioteca. A galeria conserva as alterações enquanto a página estiver aberta.
+
+![Estúdio do Atlas e modelo interativo](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/studio-2.png)
+
+## Curadorias editoriais e pesquisa
 
 ![Curadoria de filmes de 2026 com pôsteres 2:3 resolvidos em 4 estágios, selos de streaming, destaques, pílula bfi.org.uk +3 e ranking completo de 15 filmes sem cortes](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/curation-2026-showcase.png)
 
@@ -23,7 +35,7 @@ sequenceDiagram
   participant C as 📊 Canvas Integral na Tela
 
   U->>I: "Melhores filmes já lançados em 2026" ou "Monte o painel M365 Q4"
-  I->>H: Orientação proativa (< 0,15 ms): pesquisar ao vivo + compor múltiplos blocos inteiros
+  I->>H: Orientação proativa: pesquisar ao vivo + compor múltiplos blocos inteiros
   H->>S: atlas_render(canvas JSON validado)
   S->>S: Resolve pôsteres 2:3 em 4 estágios e embute WebP inline (0 tokens no LLM)
   S-->>C: Entrega nativa sem cortes (MEDIA: ou ::atlas{id rev})
@@ -39,19 +51,11 @@ sequenceDiagram
 
 ---
 
-## Os 6 Pilares da Versão `1.4.0`
+## O que o agente recebe
 
-1. **100% dos Recursos Ligados por Padrão + Roteador Proativo (`intent.py`)**  
-   Em `< 0,15 ms` (stdlib pura), o `pre_llm_call` detecta curadorias, rankings, comparações, roteiros, dashboards, simuladores e perguntas de atualidade (`2025`–`2029`, *"já lançados"*), instruindo o modelo a pesquisar na web ao vivo antes de montar o canvas — inclusive no primeiro turno de um perfil recém-criado.
-2. **Motor Universal de Pôsteres e Capas em 4 Estágios (`thumbnails.py`)**  
-   Resolve capas reais e cura URLs mortas via Wikimedia PT/EN (`pilicense=any`), Apple iTunes Search (BR/US), OpenLibrary Covers e SearXNG local, convertendo imagens verificadas em WebP/PNG `data:image/` (`<= 96 KB` por item, teto dedicado de `768 KB` no `Store` e `0` tokens base64 no contexto do LLM).
-3. **77 Blocos Integrais Sem Cortes em Todas as Superfícies**  
-   Tabelas exibem até **30 linhas inteiras** sem barra de rolagem interna; cartões `collection` trazem `highlight` (*Destaque: …*), `badge` (*Prime Video*, *Cinemas · IMAX*), ênfase `*itálico*`/`**negrito**` e remoção de numeração duplicada; fontes aparecem na pílula compacta `bfi.org.uk +3`; quadros no Portal Atlas crescem até `16.000 px` (`2 MiB`).
-4. **JSON Declarativo 100% Validado e Zero Retries**  
-   O LLM nunca escreve HTML, CSS ou JS. O normalizador tolerante corrige aliases comuns antes da validação Pydantic v2 (`extra="forbid"`).
-5. **Estado Vivo Bidirecional (`live_state`) nos 21 Blocos Interativos**  
-   `atlas_update` (com `patch_block`) e `atlas_export` preservam automaticamente rascunhos abertos do usuário, e vínculos `session_key` sobrevivem à compressão de sessão.
-6. **Exportação Offline em 6 Formatos e ~19 ms na Inicialização**  
-   Baixe em **PNG**, **PDF A4**, **CSV (Excel)**, **HTML interativo único (`593 KB`)**, **Markdown** ou **JSON**, sem instalar nenhuma dependência Node ou Python extra.
+O gancho `pre_llm_call` pode sugerir um gráfico ou outra visualização e indicar quando o pedido exige dados recentes. A execução depende do modelo, das ferramentas disponíveis e do perfil ativo.
+
+O conteúdo é validado antes da gravação. O agente pode usar `atlas_get` com `view="changes"` para ler as alterações do rascunho. Para compartilhar um canvas interativo sem exigir o Hermes, exporte em HTML.
+
 
 ![Catálogo interativo dos 77 blocos aberto ao lado de um simulador FinOps](https://raw.githubusercontent.com/sesantanajr/hermes-atlas-intelligent-ui/main/docs/screenshots/canvas-catalog.png)
